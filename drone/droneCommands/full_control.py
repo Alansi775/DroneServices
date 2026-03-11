@@ -507,7 +507,7 @@ async def run():
         sock.close()
         return
     
-    # Main loop - runs continuously
+    # Main loop - runs continuously until interrupted
     await main_loop(drone, sock)
     
     sock.close()
