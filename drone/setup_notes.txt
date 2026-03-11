@@ -1,0 +1,22 @@
+# NVIDIA Jetson Xavier NX - Drone Setup
+
+## Network:
+- Static IP: 192.168.100.2
+- Commander IP: 192.168.100.1
+
+## Services:
+1. mavsdk-server.service - Port 50051
+2. drone-control.service - UDP 5555
+3. video-stream.service - HTTP 8080
+4. gps-bridge.service - UDP 5658
+
+## PX4 Parameters:
+- COM_ARM_WO_GPS=1
+- UAVCAN_ENABLE=3
+- Various failsafe overrides
+
+## Camera:
+- IMX477 12MP on CAM0
+- Resolution: 4056x3040
+- Video: 1080p@60fps, 4K@30fps
+

@@ -1,0 +1,900 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mohammed Saleh - AI & ML Engineer</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            /* Tech / Modern palette: muted blue-cyan and slate neutrals */
+            --bg-primary: #0b1115;
+            --bg-secondary: #0f1519;
+            --bg-card: rgba(255, 255, 255, 0.03);
+            --border-subtle: rgba(255, 255, 255, 0.06);
+            --text-primary: #e6eef3;
+            --text-secondary: rgba(230,238,243,0.78);
+            --text-muted: rgba(230,238,243,0.5);
+            --accent: #2F8AA0; /* muted cyan-blue */
+            --accent-weak: rgba(47,138,160,0.12);
+            --accent-strong: rgba(47,138,160,0.95);
+            --gradient: linear-gradient(135deg, rgba(47,138,160,0.95) 0%, rgba(75,120,140,0.6) 100%);
+        }
+
+        @page {
+            size: A4;
+            margin: 0;
+        }
+
+        body {
+            font-family: 'Outfit', -apple-system, sans-serif;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            min-height: 100vh;
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .cv-container {
+            width: 210mm;
+            min-height: 297mm;
+            margin: 0 auto;
+            background: var(--bg-primary);
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* Ambient Background Effects */
+        .ambient-bg {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            overflow: hidden;
+        }
+
+        .glow-orb {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(80px);
+            opacity: 0.4;
+        }
+
+        .glow-orb.cyan {
+            width: 300px;
+            height: 300px;
+            background: var(--accent-weak);
+            top: -100px;
+            left: -50px;
+            opacity: 0.9;
+        }
+
+        .glow-orb.purple {
+            width: 250px;
+            height: 250px;
+            background: var(--accent-weak);
+            top: 200px;
+            right: -80px;
+            opacity: 0.9;
+        }
+
+        .glow-orb.blue {
+            width: 200px;
+            height: 200px;
+            background: var(--accent-weak);
+            bottom: 150px;
+            left: 50px;
+            opacity: 0.8;
+        }
+
+        .grid-pattern {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                linear-gradient(rgba(255,255,255,0.02) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255,255,255,0.02) 1px, transparent 1px);
+            background-size: 40px 40px;
+            opacity: 0.5;
+        }
+
+        .content {
+            position: relative;
+            z-index: 1;
+            padding: 40px 45px;
+        }
+
+        /* Header Section */
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 35px;
+            padding-bottom: 30px;
+            border-bottom: 1px solid var(--border-subtle);
+        }
+
+        .header-left {
+            flex: 1;
+        }
+
+        .name {
+            font-size: 42px;
+            font-weight: 800;
+            letter-spacing: -1.5px;
+            color: var(--text-primary);
+            margin-bottom: 8px;
+            line-height: 1.1;
+        }
+
+        .title {
+            font-size: 16px;
+            font-weight: 500;
+            color: var(--text-secondary);
+            letter-spacing: 0.5px;
+            margin-bottom: 12px;
+        }
+
+        .location-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: var(--bg-card);
+            border: 1px solid var(--border-subtle);
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 12px;
+            color: var(--text-muted);
+        }
+
+        .location-badge svg {
+            width: 12px;
+            height: 12px;
+            fill: var(--accent);
+        }
+
+        .header-right {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            align-items: flex-end;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 11px;
+            color: var(--text-secondary);
+            text-decoration: none;
+            transition: all 0.2s ease;
+        }
+
+        .contact-item:hover {
+            color: var(--accent);
+        }
+
+        .contact-icon {
+            width: 28px;
+            height: 28px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--bg-card);
+            border: 1px solid var(--border-subtle);
+            border-radius: 8px;
+        }
+
+        .contact-icon svg {
+            width: 14px;
+            height: 14px;
+            fill: var(--accent);
+        }
+
+        /* Main Grid */
+        .main-grid {
+            display: grid;
+            grid-template-columns: 1fr 280px;
+            gap: 30px;
+        }
+
+        /* Section Styling */
+        .section {
+            margin-bottom: 28px;
+        }
+
+        .section-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 18px;
+        }
+
+        .section-icon {
+            width: 36px;
+            height: 36px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--gradient);
+            border-radius: 10px;
+        }
+
+        .section-icon svg {
+            width: 18px;
+            height: 18px;
+            fill: white;
+        }
+
+        .section-title {
+            font-size: 14px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: var(--text-primary);
+        }
+
+        /* Profile Section */
+        .profile-text {
+            font-size: 13px;
+            color: var(--text-secondary);
+            line-height: 1.8;
+            padding: 20px;
+            background: var(--bg-card);
+            border: 1px solid var(--border-subtle);
+            border-radius: 16px;
+            position: relative;
+        }
+
+        .profile-text::before {
+            content: '"';
+            position: absolute;
+            top: 10px;
+            left: 15px;
+            font-size: 40px;
+            color: var(--accent-weak);
+            opacity: 0.3;
+            font-family: Georgia, serif;
+        }
+
+        /* Experience Cards */
+        .experience-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-subtle);
+            border-radius: 16px;
+            padding: 20px;
+            margin-bottom: 16px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .experience-card::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 3px;
+            background: var(--gradient);
+        }
+
+        .exp-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 12px;
+        }
+
+        .exp-role {
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin-bottom: 4px;
+        }
+
+        .exp-company {
+            font-size: 12px;
+            color: var(--accent);
+            font-weight: 500;
+        }
+
+        .exp-badge {
+            background: var(--accent-weak);
+            padding: 4px 10px;
+            border-radius: 12px;
+            font-size: 9px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            color: var(--text-primary);
+        }
+
+        .exp-details {
+            list-style: none;
+        }
+
+        .exp-details li {
+            font-size: 11.5px;
+            color: var(--text-secondary);
+            padding-left: 16px;
+            position: relative;
+            margin-bottom: 6px;
+            line-height: 1.6;
+        }
+
+        .exp-details li::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 8px;
+            width: 5px;
+            height: 5px;
+            background: var(--accent);
+            border-radius: 50%;
+        }
+
+        /* Tech Tags */
+        .tech-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            margin-top: 12px;
+        }
+
+        .tech-tag {
+            background: var(--accent-weak);
+            border: 1px solid rgba(79,128,176,0.18);
+            padding: 3px 10px;
+            border-radius: 6px;
+            font-size: 9px;
+            font-family: 'JetBrains Mono', monospace;
+            color: var(--accent);
+        }
+
+        /* Sidebar */
+        .sidebar {
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+        }
+
+        .sidebar-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-subtle);
+            border-radius: 16px;
+            padding: 20px;
+        }
+
+        .sidebar-title {
+            font-size: 12px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            color: var(--text-primary);
+            margin-bottom: 16px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .sidebar-title::before {
+            content: '';
+            width: 12px;
+            height: 3px;
+            background: var(--gradient);
+            border-radius: 2px;
+        }
+
+        /* Skills */
+        .skill-category {
+            margin-bottom: 16px;
+        }
+
+        .skill-category:last-child {
+            margin-bottom: 0;
+        }
+
+        .skill-label {
+            font-size: 10px;
+            font-weight: 600;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 8px;
+        }
+
+        .skill-items {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 5px;
+        }
+
+        .skill-item {
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-subtle);
+            padding: 5px 10px;
+            border-radius: 6px;
+            font-size: 10px;
+            color: var(--text-secondary);
+            transition: all 0.2s ease;
+        }
+
+        .skill-item.highlight {
+            background: var(--accent-weak);
+            border-color: rgba(79,128,176,0.18);
+            color: var(--accent);
+        }
+
+        /* Education */
+        .edu-item {
+            margin-bottom: 16px;
+        }
+
+        .edu-item:last-child {
+            margin-bottom: 0;
+        }
+
+        .edu-degree {
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin-bottom: 2px;
+        }
+
+        .edu-school {
+            font-size: 11px;
+            color: var(--accent);
+            margin-bottom: 4px;
+        }
+
+        .edu-date {
+            font-size: 10px;
+            color: var(--text-muted);
+        }
+
+        /* Languages */
+        .lang-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 8px 0;
+            border-bottom: 1px solid var(--border-subtle);
+        }
+
+        .lang-item:last-child {
+            border-bottom: none;
+        }
+
+        .lang-name {
+            font-size: 11px;
+            color: var(--text-secondary);
+        }
+
+        .lang-level {
+            display: flex;
+            gap: 3px;
+        }
+
+        .lang-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: var(--border-subtle);
+        }
+
+        .lang-dot.active {
+            background: var(--accent-strong);
+        }
+
+        /* Research Badge */
+        .research-highlight {
+            background: var(--accent-weak);
+            border: 1px solid rgba(79,128,176,0.18);
+            border-radius: 12px;
+            padding: 14px;
+            margin-top: 12px;
+        }
+
+        .research-label {
+            font-size: 9px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--accent);
+            margin-bottom: 6px;
+        }
+
+        .research-text {
+            font-size: 10px;
+            color: var(--text-secondary);
+            line-height: 1.5;
+        }
+
+        /* Footer */
+        .footer {
+            margin-top: 20px;
+            padding-top: 20px;
+            border-top: 1px solid var(--border-subtle);
+            text-align: center;
+        }
+
+        .footer-text {
+            font-size: 9px;
+            color: var(--text-muted);
+            letter-spacing: 1px;
+        }
+
+        @media print {
+            body {
+                -webkit-print-color-adjust: exact !important;
+                print-color-adjust: exact !important;
+            }
+            
+            .cv-container {
+                box-shadow: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="cv-container">
+        <!-- Ambient Background -->
+        <div class="ambient-bg">
+            <div class="glow-orb cyan"></div>
+            <div class="glow-orb purple"></div>
+            <div class="glow-orb blue"></div>
+            <div class="grid-pattern"></div>
+        </div>
+
+        <div class="content">
+            <!-- Header -->
+            <header class="header">
+                <div class="header-left">
+                    <h1 class="name">Mohammed Saleh — iOS Developer</h1>
+                    <p class="title">iOS Developer & Full‑Stack Engineer (Swift / SwiftUI / Node.js)</p>
+                    <div class="location-badge" style="margin-top:8px;">Keywords: Swift SwiftUI AVFoundation Combine MVVM iOS Native Flutter-bridging React Native TypeScript Node.js Express MySQL Firebase AWS Docker CI/CD GitLab Kubernetes Automated Tests</div>
+                    <div class="location-badge">
+                        <svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+                        Istanbul, Türkiye • 3+ Years Experience
+                    </div>
+                </div>
+                <div class="header-right">
+                    <a href="mailto:mohamedalezzi6@gmail.com" class="contact-item">
+                        <span>mohamedalezzi6@gmail.com</span>
+                        <div class="contact-icon">
+                            <svg viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
+                        </div>
+                    </a>
+                    <a href="tel:+905392554609" class="contact-item">
+                        <span>+90 539 255 4609</span>
+                        <div class="contact-icon">
+                            <svg viewBox="0 0 24 24"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg>
+                        </div>
+                    </a>
+                    <a href="https://linkedin.com/in/mohamed-saleh-a2a496276" class="contact-item">
+                        <span>linkedin.com/in/mohamed-saleh</span>
+                        <div class="contact-icon">
+                            <svg viewBox="0 0 24 24"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.32 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.79M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg>
+                        </div>
+                    </a>
+                    <a href="https://github.com/Alansi775" class="contact-item">
+                        <span>github.com/Alansi775</span>
+                        <div class="contact-icon">
+                            <svg viewBox="0 0 24 24"><path d="M12 2A10 10 0 0 0 2 12c0 4.42 2.87 8.17 6.84 9.5.5.08.66-.23.66-.5v-1.69c-2.77.6-3.36-1.34-3.36-1.34-.46-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.87 1.52 2.34 1.07 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.92 0-1.11.38-2 1.03-2.71-.1-.25-.45-1.29.1-2.64 0 0 .84-.27 2.75 1.02.79-.22 1.65-.33 2.5-.33.85 0 1.71.11 2.5.33 1.91-1.29 2.75-1.02 2.75-1.02.55 1.35.2 2.39.1 2.64.65.71 1.03 1.6 1.03 2.71 0 3.82-2.34 4.66-4.57 4.91.36.31.69.92.69 1.85V21c0 .27.16.59.67.5C19.14 20.16 22 16.42 22 12A10 10 0 0 0 12 2z"/></svg>
+                        </div>
+                    </a>
+                    <a href="https://alansi775.github.io/MohammedSaleh" class="contact-item">
+                        <span>alansi775.github.io/MohammedSaleh</span>
+                        <div class="contact-icon">
+                            <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 17.93c-3.95-.49-7-3.85-7-7.93 0-.62.08-1.21.21-1.79L9 15v1c0 1.1.9 2 2 2v1.93zm6.9-2.54c-.26-.81-1-1.39-1.9-1.39h-1v-3c0-.55-.45-1-1-1H8v-2h2c.55 0 1-.45 1-1V7h2c1.1 0 2-.9 2-2v-.41c2.93 1.19 5 4.06 5 7.41 0 2.08-.8 3.97-2.1 5.39z"/></svg>
+                        </div>
+                    </a>
+                </div>
+            </header>
+
+            <!-- Main Content Grid -->
+            <div class="main-grid">
+                <!-- Left Column -->
+                <div class="main-content">
+                    <!-- Profile -->
+                    <section class="section">
+                        <div class="section-header">
+                            <div class="section-icon">
+                                <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 3c1.66 0 3 1.34 3 3s-1.34 3-3 3-3-1.34-3-3 1.34-3 3-3zm0 14.2c-2.5 0-4.71-1.28-6-3.22.03-1.99 4-3.08 6-3.08 1.99 0 5.97 1.09 6 3.08-1.29 1.94-3.5 3.22-6 3.22z"/></svg>
+                            </div>
+                            <h2 class="section-title">Profile</h2>
+                        </div>
+                        <p class="profile-text">
+                            Mobile Engineer with native iOS expertise (Swift & SwiftUI) and cross-platform experience (React Native & Flutter). I ship production apps to the App Store, implement native modules for cross-platform clients, and build/operate backends (Node.js/Express, MySQL/Firebase) deployed on AWS. Strong focus on automated testing, CI/CD (GitLab), performance, and scalability. Experienced with real‑time audio streaming, AVFoundation, and deploying AI services with GPU acceleration.
+                        </p>
+
+                        <!-- Hidden ATS keywords (text-only, readable by parsers) -->
+                        <div style="position:absolute;left:-9999px;top:auto;width:1px;height:1px;overflow:hidden;">Swift, SwiftUI, iOS, AVFoundation, Combine, MVVM, Objective-C interop, React Native, TypeScript, JavaScript, Native Modules, Flutter bridging, Node.js, Express.js, MySQL, Postgres, Firebase, AWS, Docker, Kubernetes, GitLab CI, CI/CD, Automated tests, Unit tests, Integration tests, E2E, XTTS, Voice Cloning, Real-time Audio, Speech Recognition, REST API, Elasticsearch</div>
+                    </section>
+
+                    <!-- Experience -->
+                    <section class="section">
+                        <div class="section-header">
+                            <div class="section-icon">
+                                <svg viewBox="0 0 24 24"><path d="M20 6h-4V4c0-1.11-.89-2-2-2h-4c-1.11 0-2 .89-2 2v2H4c-1.11 0-1.99.89-1.99 2L2 19c0 1.11.89 2 2 2h16c1.11 0 2-.89 2-2V8c0-1.11-.89-2-2-2zm-6 0h-4V4h4v2z"/></svg>
+                            </div>
+                            <h2 class="section-title">Experience & Projects</h2>
+                        </div>
+
+                        <div class="experience-card">
+                            <div class="exp-header">
+                                <div>
+                                    <h3 class="exp-role">Lead AI Engineer</h3>
+                                    <p class="exp-company">KTV Türkiye — Industrial Cleaning Drone</p>
+                                </div>
+                                <span class="exp-badge">AI Lead</span>
+                            </div>
+                            <ul class="exp-details">
+                                <li>Developed YOLO-based dirt detection model using drone-mounted cameras</li>
+                                <li>Designed full ML pipeline: data collection → labeling → training → deployment</li>
+                                <li>Implemented real-time inference for autonomous cleaning operations</li>
+                            </ul>
+                            <div class="tech-tags">
+                                <span class="tech-tag">YOLO</span>
+                                <span class="tech-tag">Computer Vision</span>
+                                <span class="tech-tag">Python</span>
+                                <span class="tech-tag">Edge AI</span>
+                            </div>
+                        </div>
+
+                        <div class="experience-card">
+                            <div class="exp-header">
+                                <div>
+                                    <h3 class="exp-role">Research Engineer</h3>
+                                    <p class="exp-company">KFUPM & Istanbul Aydin University — Mental Stress Detection</p>
+                                </div>
+                                <span class="exp-badge">Research</span>
+                            </div>
+                            <ul class="exp-details">
+                                <li>Built IoT data acquisition system using GSR & Heart Rate sensors (Cossinus, Germany)</li>
+                                <li>Collected second-level data from 110+ volunteers</li>
+                                <li>Cleaned, normalized, synchronized multi-sensor data using Python</li>
+                                <li>Trained ML models; paper accepted for international conference</li>
+                            </ul>
+                            <div class="tech-tags">
+                                <span class="tech-tag">IoT</span>
+                                <span class="tech-tag">Signal Processing</span>
+                                <span class="tech-tag">ML</span>
+                                <span class="tech-tag">Research</span>
+                            </div>
+                        </div>
+
+                        <div class="experience-card">
+                            <div class="exp-header">
+                                <div>
+                                    <h3 class="exp-role">NOOTA Lead iOS & Backend Engineer</h3>
+                                    <p class="exp-company">NootaApp Real‑time Voice Translation & Voice Cloning</p>
+                                </div>
+                                <span class="exp-badge">Lead • iOS / Backend</span>
+                            </div>
+                            <ul class="exp-details">
+                                <li>Built a native iOS app (SwiftUI) implementing real‑time audio streaming, AVFoundation optimizations and on-device playback.</li>
+                                <li>Developed Node.js/Express backend and integrated XTTS v2 voice synthesis (fine‑tuned), Gemini translation, and Hugging Face NLP preprocessing.</li>
+                                <li>Implemented voice profile caching, streaming optimization, and GPU-accelerated inference for low latency translation with preserved speaker tone.</li>
+                                <li>Published demo video and maintained project repository with deployment scripts and startup automation.</li>
+                            </ul>
+                            <div class="tech-tags">
+                                <span class="tech-tag">Swift</span>
+                                <span class="tech-tag">SwiftUI</span>
+                                <span class="tech-tag">AVFoundation</span>
+                                <span class="tech-tag">Combine</span>
+                                <span class="tech-tag">Node.js</span>
+                                <span class="tech-tag">Express.js</span>
+                                <span class="tech-tag">MySQL</span>
+                                <span class="tech-tag">Firebase</span>
+                                <span class="tech-tag">XTTS v2</span>
+                                <span class="tech-tag">Docker</span>
+                            </div>
+                        </div>
+                        
+                        <div class="experience-card">
+                            <div class="exp-header">
+                                <div>
+                                    <h3 class="exp-role">Autonomous AI Powered Industrial Drone System</h3>
+                                    <p class="exp-company">Lead Software Developer — Production Delivery</p>
+                                </div>
+                                <span class="exp-badge">Delivered</span>
+                            </div>
+                            <ul class="exp-details">
+                                <li>Led development of an autonomous industrial drone platform for large scale facade cleaning; integrated flight logic, autonomy systems and AI perception.</li>
+                                <li>Implemented real‑time object detection and obstacle avoidance with on board vision stack; integrated GNSS + RTK for centimeter positioning.</li>
+                                <li>Delivered production software and deployment pipeline; system is live with the client.</li>
+                            </ul>
+                            <div class="tech-tags">
+                                <span class="tech-tag">Embedded Linux</span>
+                                <span class="tech-tag">Computer Vision</span>
+                                <span class="tech-tag">Real-Time Video</span>
+                                <span class="tech-tag">ROS / PX4</span>
+                            </div>
+                        </div>
+
+                        <div class="experience-card">
+                            <div class="exp-header">
+                                <div>
+                                    <h3 class="exp-role">MinibusCRM — Smart Fleet Management Platform</h3>
+                                    <p class="exp-company">Full‑Stack Developer — IOTROCOP Technology</p>
+                                </div>
+                                <span class="exp-badge">Production</span>
+                            </div>
+                            <ul class="exp-details">
+                                <li>Built a scalable fleet management platform providing live vehicle tracking, route management, and performance reporting.</li>
+                                <li>Implemented backend APIs, real‑time maps integration and cloud deployment.</li>
+                            </ul>
+                            <div class="tech-tags">
+                                <span class="tech-tag">Flutter</span>
+                                <span class="tech-tag">Node.js</span>
+                                <span class="tech-tag">PostgreSQL</span>
+                                <span class="tech-tag">Google Maps</span>
+                            </div>
+                        </div>
+
+                        <div class="experience-card">
+                            <div class="exp-header">
+                                <div>
+                                    <h3 class="exp-role">IOTROCOP Marin — Yacht Automation App</h3>
+                                    <p class="exp-company">Full‑Stack Mobile Developer</p>
+                                </div>
+                                <span class="exp-badge">Delivered</span>
+                            </div>
+                            <ul class="exp-details">
+                                <li>Designed and developed a professional Flutter app for yacht automation with embedded hardware control and remote monitoring.</li>
+                                <li>Built backend and device integrations; responsible for end‑to‑end delivery and deployment.</li>
+                            </ul>
+                            <div class="tech-tags">
+                                <span class="tech-tag">Flutter</span>
+                                <span class="tech-tag">Embedded</span>
+                                <span class="tech-tag">Firebase</span>
+                                <span class="tech-tag">Cloud Deployment</span>
+                            </div>
+                        </div>
+
+                        <div class="experience-card">
+                            <div class="exp-header">
+                                <div>
+                                    <h3 class="exp-role">YShop — E‑Commerce Platform</h3>
+                                    <p class="exp-company">Lead Developer — YShop Platform</p>
+                                </div>
+                                <span class="exp-badge">Production</span>
+                            </div>
+                            <ul class="exp-details">
+                                <li>Built a next‑generation commerce platform: native iOS app (Swift/SwiftUI), cross‑platform Flutter clients and Node.js/Express backend.</li>
+                                <li>Implemented product management, AI moderation, multi‑tenant backend with MySQL, and integration plans for drone delivery.</li>
+                            </ul>
+                            <div class="tech-tags">
+                                <span class="tech-tag">Swift</span>
+                                <span class="tech-tag">SwiftUI</span>
+                                <span class="tech-tag">Flutter</span>
+                                <span class="tech-tag">Node.js</span>
+                                <span class="tech-tag">MySQL</span>
+                            </div>
+                        </div>
+                    </section>
+                </div>
+
+                <!-- Sidebar -->
+                <aside class="sidebar">
+                    <!-- Skills -->
+                    <div class="sidebar-card">
+                        <h3 class="sidebar-title">Technical Skills</h3>
+                        
+                        <div class="skill-category">
+                            <p class="skill-label">AI & ML</p>
+                            <div class="skill-items">
+                                <span class="skill-item highlight">Machine Learning</span>
+                                <span class="skill-item highlight">Deep Learning</span>
+                                <span class="skill-item highlight">YOLO</span>
+                                <span class="skill-item highlight">LLMs</span>
+                                <span class="skill-item highlight">Computer Vision</span>
+                            </div>
+                        </div>
+
+                        <div class="skill-category">
+                            <p class="skill-label">Data & Research</p>
+                            <div class="skill-items">
+                                <span class="skill-item">Python</span>
+                                <span class="skill-item">Pandas</span>
+                                <span class="skill-item">NumPy</span>
+                                <span class="skill-item">Matplotlib</span>
+                                <span class="skill-item">Data Cleaning</span>
+                                <span class="skill-item">Signal Processing</span>
+                            </div>
+                        </div>
+
+                        <div class="skill-category">
+                            <p class="skill-label">Frontend & Mobile</p>
+                            <div class="skill-items">
+                                <span class="skill-item highlight">React Native</span>
+                                <span class="skill-item highlight">TypeScript</span>
+                                <span class="skill-item">Swift</span>
+                                <span class="skill-item">SwiftUI</span>
+                                <span class="skill-item">Flutter (native bridging)</span>
+                            </div>
+                        </div>
+
+                        <div class="skill-category">
+                            <p class="skill-label">Backend & DevOps</p>
+                            <div class="skill-items">
+                                <span class="skill-item">Node.js</span>
+                                <span class="skill-item">Express.js</span>
+                                <span class="skill-item">MySQL</span>
+                                <span class="skill-item">Postgres</span>
+                                <span class="skill-item">REST APIs</span>
+                                <span class="skill-item">AWS</span>
+                                <span class="skill-item">Docker</span>
+                                <span class="skill-item">Kubernetes</span>
+                                <span class="skill-item">GitLab CI / CI/CD</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Education -->
+                    <div class="sidebar-card">
+                        <h3 class="sidebar-title">Education</h3>
+                        
+                        <div class="edu-item">
+                            <p class="edu-degree">BSc Software Engineering</p>
+                            <p class="edu-school">Istanbul Aydin University</p>
+                            <p class="edu-date">Expected: May 2026</p>
+                        </div>
+
+                        <div class="research-highlight">
+                            <p class="research-label">Research Collaboration</p>
+                            <p class="research-text">
+                                KFUPM (Saudi Arabia)<br>
+                                Istanbul Aydin University<br>
+                                <strong style="color: var(--accent);">Paper accepted at international conference</strong>
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Languages -->
+                    <div class="sidebar-card">
+                        <h3 class="sidebar-title">Languages</h3>
+                        
+                        <div class="lang-item">
+                            <span class="lang-name">Arabic</span>
+                            <div class="lang-level">
+                                <div class="lang-dot active"></div>
+                                <div class="lang-dot active"></div>
+                                <div class="lang-dot active"></div>
+                                <div class="lang-dot active"></div>
+                                <div class="lang-dot active"></div>
+                            </div>
+                        </div>
+                        <div class="lang-item">
+                            <span class="lang-name">English</span>
+                            <div class="lang-level">
+                                <div class="lang-dot active"></div>
+                                <div class="lang-dot active"></div>
+                                <div class="lang-dot active"></div>
+                                <div class="lang-dot active"></div>
+                                <div class="lang-dot"></div>
+                            </div>
+                        </div>
+                        <div class="lang-item">
+                            <span class="lang-name">Turkish</span>
+                            <div class="lang-level">
+                                <div class="lang-dot active"></div>
+                                <div class="lang-dot active"></div>
+                                <div class="lang-dot active"></div>
+                                <div class="lang-dot"></div>
+                                <div class="lang-dot"></div>
+                            </div>
+                        </div>
+                    </div>
+                </aside>
+            </div>
+
+            <!-- Footer -->
+            <footer class="footer">
+                <p class="footer-text">CRAFTED WITH PRECISION • READY TO BUILD THE FUTURE</p>
+            </footer>
+        </div>
+    </div>
+</body>
+</html>

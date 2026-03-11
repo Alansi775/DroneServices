@@ -1,0 +1,17 @@
+[Unit]
+Description=Drone Video Streaming
+After=network.target
+Wants=network.target
+
+[Service]
+Type=simple
+User=iot
+WorkingDirectory=/home/iot/Desktop/microservices
+ExecStart=/usr/bin/python3 /home/iot/Desktop/microservices/jetson_yayinci.py
+Restart=always
+RestartSec=5
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=multi-user.target

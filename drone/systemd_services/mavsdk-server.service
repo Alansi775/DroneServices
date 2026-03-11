@@ -1,0 +1,17 @@
+[Unit]
+Description=MAVSDK Server for PX4 with Auto-Reconnect
+After=network.target
+Wants=network.target
+
+[Service]
+Type=simple
+User=iot
+WorkingDirectory=/home/iot/Downloads/MAVSDK
+ExecStart=/home/iot/Downloads/MAVSDK/mavsdk_watchdog.sh
+Restart=always
+RestartSec=3
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=multi-user.target

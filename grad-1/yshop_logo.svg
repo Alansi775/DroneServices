@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="300" viewBox="0 0 1000 300">
+  <defs>
+    <linearGradient id="shimmer" x1="0" x2="1">
+      <stop offset="0" stop-color="#9E9E9E"/>
+      <stop offset="0.5" stop-color="#4F80B0"/>
+      <stop offset="1" stop-color="#9E9E9E"/>
+    </linearGradient>
+  </defs>
+
+  <!-- YS (accent blue matching COLOR_ACCENT) -->
+    <text x="120" y="200" font-family="TenorSans, 'Tenor Sans', sans-serif" font-weight="900"
+      font-size="180" fill="#4F80B0">YS</text>
+
+  <!-- HOP (grey/shimmer base) -->
+  <text x="380" y="200" font-family="TenorSans, 'Tenor Sans', sans-serif" font-weight="900"
+        font-size="180" fill="url(#shimmer)">HOP</text>
+</svg>
